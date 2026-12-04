@@ -1,9 +1,9 @@
 # Siribhūvalaya — the numbers, the letters, the hidden texts
 
-The Siribhūvalaya is a ninth-century Kannada poem by Ācārya Kumudendu, written entirely in numbers from 1 to 64,
+The Siribhūvalaya is a Kannada Jain poem attributed to Ācārya Kumudendu, written entirely in numbers from 1 to 64,
 set in grids of 27 × 27. This repository holds an independent digital reading of the whole poem, made with
-Claude: every grid, its reading order, every verse in letters with a first English draft, and the 64 hidden
-verses found by reading one letter from each verse.
+Claude: every grid, its reading order, every verse in letters with a first English draft, and 618 passages
+from 33 other works spelled by letters at fixed places in its lines (`site/data/hidden_passages.json`).
 
 Website and film: [siribhoovalaya.com](https://siribhoovalaya.com) · Paper (Zenodo): [doi:10.5281/zenodo.24250246](https://doi.org/10.5281/zenodo.24250246)
 
