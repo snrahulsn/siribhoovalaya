@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://siribhoovalaya.goatcounter.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://siribhoovalaya.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- seo -->
-<meta name="description" content="Read letters down the chapters of the Siribhoovalaya and they spell more than 600 passages from more than 20 books: the Bhagavad Gītā, the Nītisāra, Jain hymns and more.">
+<meta name="description" content="Read letters down the chapters of the Siribhoovalaya and they spell 600 passages from more than 20 books: the Bhagavad Gītā, the Nītisāra, Jain hymns and more.">
 <link rel="canonical" href="https://siribhoovalaya.com/texts.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Siribhūvalaya">
-<meta property="og:title" content="Hidden texts in the Siribhūvalaya: 600+ passages from other books"><meta property="og:description" content="Read letters down the chapters of the Siribhoovalaya and they spell more than 600 passages from more than 20 books: the Bhagavad Gītā, the Nītisāra, Jain hymns and more.">
+<meta property="og:title" content="Hidden texts in the Siribhūvalaya: 600 passages from other books"><meta property="og:description" content="Read letters down the chapters of the Siribhoovalaya and they spell 600 passages from more than 20 books: the Bhagavad Gītā, the Nītisāra, Jain hymns and more.">
 <meta property="og:url" content="https://siribhoovalaya.com/texts.html"><meta property="og:image" content="https://siribhoovalaya.com/poster.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@the_indophile">
-<meta name="twitter:title" content="Hidden texts in the Siribhūvalaya: 600+ passages from other books"><meta name="twitter:description" content="Read letters down the chapters of the Siribhoovalaya and they spell more than 600 passages from more than 20 books: the Bhagavad Gītā, the Nītisāra, Jain hymns and more."><meta name="twitter:image" content="https://siribhoovalaya.com/poster.jpg">
+<meta name="twitter:title" content="Hidden texts in the Siribhūvalaya: 600 passages from other books"><meta name="twitter:description" content="Read letters down the chapters of the Siribhoovalaya and they spell 600 passages from more than 20 books: the Bhagavad Gītā, the Nītisāra, Jain hymns and more."><meta name="twitter:image" content="https://siribhoovalaya.com/poster.jpg">
 <!-- /seo -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hidden texts in the Siribhūvalaya: 600+ passages from other books</title>
+<title>Hidden texts in the Siribhūvalaya: 600 passages from other books</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&display=swap" rel="stylesheet">
@@ -110,6 +110,7 @@
 .ps .ch{grid-row:1/4;font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:4px}
 .ps .ch b{display:block;font-family:var(--sans,inherit);font-size:28px;font-weight:600;color:var(--fg);line-height:1}
 .ps .bk{margin:0;font-size:19px;font-weight:600;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.noref{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--muted);color:var(--muted);font-size:12px;font-weight:500}
 .ps .bk .loc{font-weight:400;color:var(--muted);font-size:15px}
 .ps .rule{margin:0;color:var(--muted);font-size:15px}
 .ps .txt{margin:6px 0 0;font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere;max-width:72ch}
@@ -154,7 +155,7 @@
 <main>
   <div class="frame top">
     <h1>Hidden texts</h1>
-    <p class="lede" style="max-width:780px">Take one letter from each verse of a chapter, such as the last, and read them in order. In 58 of the 59 chapters those letters spell passages from other books: more than 600 passages from more than 20 books, among them the Bhagavad Gītā, the Nītisāra and Jain hymns. Some run down the first letters, some down the last, and some upward.</p>
+    <p class="lede" style="max-width:780px">Take one letter from each verse of a chapter, such as the last, and read them in order. In 58 of the 59 chapters those letters spell passages from other books: 600 passages from more than 20 books, among them the Bhagavad Gītā, the Nītisāra and Jain hymns. Some run down the first letters, some down the last, and some upward.</p>
   </div>
 
   <div class="frame lanes-top">
@@ -173,7 +174,7 @@
     <div class="stats" id="tot"></div>
     <h2>All hidden passages</h2>
     <p class="muted" style="max-width:780px">Every passage we found, matched letter by letter against printed editions. Open any passage to see the letters on the page they were read from.</p>
-    <div class="hp-tools"><select id="hpbook" aria-label="Book"></select><input id="hpch" type="number" min="1" max="59" placeholder="Chapter" aria-label="Chapter"><label class="hp-new"><input type="checkbox" id="hpnew"> Newly found only</label><span class="muted" id="hpcount"></span></div>
+    <div class="hp-tools"><select id="hpbook" aria-label="Book"></select><input id="hpch" type="number" min="1" max="59" placeholder="Chapter" aria-label="Chapter"><label class="hp-new"><input type="checkbox" id="hpnew"> Newly found only</label><label class="hp-new"><input type="checkbox" id="hpnoref"> Without a verse reference</label><span class="muted" id="hpcount"></span></div>
     <ol class="ps" id="hpbody"></ol><button class="btn" id="hpmore" type="button" hidden></button>
     <p class="note"><a href="data/hidden_passages.json" download>Download the table (JSON)</a></p>
   </div>
@@ -305,8 +306,9 @@
   // One list: every passage is a row; rows with a letter-by-letter reading open to show it.
   let R = [];
   let shown = 0, cur = [];
+  const bk = b => b === 'Other' ? 'Source not identified' : b, noref = r => !r.loc || r.book === 'Other';
   const item = r => `<li${r.new ? ' class="isnew"' : ''}><div class="ch">${r.ch.length > 1 ? 'Chapters' : 'Chapter'}<b>${r.ch.join(', ')}</b></div>
-    <p class="bk">${esc(r.book)}${r.loc ? `<span class="loc">${esc(r.loc)}</span>` : ''}${r.new ? '<span class="newb">Newly found</span>' : ''}</p>
+    <p class="bk">${esc(bk(r.book))}${r.loc ? `<span class="loc">${esc(r.loc)}</span>` : ''}${r.book === 'Other' ? '<span class="noref">No book reference</span>' : !r.loc ? '<span class="noref">No verse reference</span>' : ''}${r.new ? '<span class="newb">Newly found</span>' : ''}</p>
     <p class="rule">The ${esc(r.where)}, read ${r.dir === 'up' ? 'upward' : 'down'}</p>
     <p class="txt">${esc(r.text)}</p>
     <div class="side">${r.id == null ? '' : `<span class="pct">${Math.round(r.id * 100)}%<small>letters match</small></span>`}${r.cells || r.hx != null ? `<button class="btn open" type="button" data-row="${R.indexOf(r)}" aria-expanded="false">See it in the poem</button>` : ''}</div></li>`;
@@ -315,8 +317,8 @@
     const left = cur.length - shown; $('hpmore').hidden = left <= 0; $('hpmore').textContent = `Show ${Math.min(40, left)} more of ${left}`;
   }
   function draw() {
-    const b = $('hpbook').value, c = +$('hpch').value || 0, nw = $('hpnew').checked;
-    cur = R.filter(r => (!b || r.book === b) && (!c || r.ch.includes(c)) && (!nw || r.new));
+    const b = $('hpbook').value, c = +$('hpch').value || 0, nw = $('hpnew').checked, nr = $('hpnoref').checked;
+    cur = R.filter(r => (!b || r.book === b) && (!c || r.ch.includes(c)) && (!nw || r.new) && (!nr || noref(r)));
     $('hpcount').textContent = cur.length + ' passages';
     $('hpbody').innerHTML = ''; shown = 0; more();
   }
@@ -377,9 +379,9 @@
     R = P.rows; D = d; MEAN = m;
     const books = [...new Set(R.map(r => r.book))].sort((a, b) => a.localeCompare(b));
     const nb = new Set(R.map(r => r.book).filter(b => b !== 'Other')).size, nc = new Set(R.flatMap(r => r.ch)).size, nn = R.filter(r => r.new).length;
-    $('tot').innerHTML = [[R.length, 'hidden passages'], [nb, 'books'], [nc, 'of 59 chapters carry them'], [nn, 'newly found']].map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
-    $('hpbook').innerHTML = '<option value="">All books</option>' + books.map(b => `<option>${esc(b)}</option>`).join('');
-    $('hpbook').onchange = draw; $('hpch').oninput = draw; $('hpnew').onchange = draw; draw();
+    $('tot').innerHTML = [[R.length, 'hidden passages'], [nb, 'sources'], [nc, 'of 59 chapters carry them'], [nn, 'newly found'], [R.filter(noref).length, 'without a verse reference']].map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
+    $('hpbook').innerHTML = '<option value="">All books</option>' + books.map(b => `<option value="${esc(b)}">${esc(bk(b))}</option>`).join('');
+    $('hpbook').onchange = draw; $('hpch').oninput = draw; $('hpnew').onchange = draw; $('hpnoref').onchange = draw; draw();
   });
 })();
 </script>

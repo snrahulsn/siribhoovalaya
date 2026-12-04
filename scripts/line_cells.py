@@ -4,9 +4,9 @@ lines_best.json holds each chapter as lines of aksharas in reading order. Each a
 one or more cells; we walk the chapter's cells in reading order and consume cells until
 their letters spell the akshara. Each cell is one sound, so the K5 sound offset q counts
 cells along the strand of picked aksharas."""
-import json, pathlib
+import json, pathlib, functools
 SITE = pathlib.Path(__file__).resolve().parents[1] / 'site/data'
-LINES = pathlib.Path('/Users/rahulnatarajan/Documents/Siribhoovalaya/siri-solver/runs/work_20261128h/K5_D1/colab/data/legacy_priority/lines_best.json')
+LINES = pathlib.Path(__file__).resolve().parents[1] / 'data/build_inputs/lines_best.json'
 SYM = {x['code']: x['letter'] for x in json.load(open(SITE / 'symbols.json', encoding='utf-8'))}
 for _c in (14, 15): SYM[_c] = 'ḷ'  # vowel ḷ: lines_best writes it as one letter
 GR = [g for f in SITE.glob('grids_*.json') for g in json.load(open(f, encoding='utf-8'))]
@@ -24,6 +24,7 @@ def chapter_cells(ch):
 NZ = str.maketrans({'ē': 'e', 'ō': 'o', 'ñ': 'ṃ', 'ṅ': 'ṃ', 'ṇ': 'ṃ', 'n': 'ṃ', 'm': 'ṃ', 'ṝ': 'ṛ'})
 nz = lambda t: t.translate(NZ)  # spelling folds used by lines_best (long e/o, nasal before a stop)
 
+@functools.lru_cache(None)
 def line_aksharas(ch):
     """[(line_no, [cells of each akshara])] or None if the walk fails."""
     cells = chapter_cells(ch); i = 0; res = []; bad = [0]
