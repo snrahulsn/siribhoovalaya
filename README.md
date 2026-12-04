@@ -7,7 +7,7 @@ every grid, its reading order, every verse in letters (20,611 of the 20,640 with
 601 passages spelled by letters at fixed places in its lines: 598 matched to 32 other works and sources, three with no
 book identified (`site/data/hidden_passages.json`).
 
-Website and film: [siribhoovalaya.com](https://siribhoovalaya.com) · Paper (Zenodo): [doi:10.5281/zenodo.24250246](https://doi.org/10.5281/zenodo.24250246)
+Website and film: [siribhoovalaya.com](https://siribhoovalaya.com) · Paper (Zenodo, latest version): [doi:10.5281/zenodo.24250245](https://doi.org/10.5281/zenodo.24250245); this version: [doi:10.5281/zenodo.24842635](https://doi.org/10.5281/zenodo.24842635)
 
 ## Data (`data/`)
 
