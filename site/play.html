@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <style>
 .top{padding-block:56px 28px}
 .play{display:grid;grid-template-columns:minmax(0,auto) minmax(300px,1fr);gap:40px;align-items:start;padding-bottom:72px}
@@ -42,7 +42,7 @@ select{font:inherit;font-size:15px;min-height:40px;padding:0 10px;border:1px sol
 .g27 div.trail{background:color-mix(in srgb,var(--accent) 30%,var(--bg));color:var(--accent);box-shadow:none}
 .g27 div.mk{background:var(--accent);color:var(--on-accent);box-shadow:none}
 .g27 div.head{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent);z-index:1}
-.g27 div.pop{animation:pop .2s cubic-bezier(.3,1.6,.5,1)}
+.g27 div.pop{animation:pop .2s cubic-bezier(.22,1,.36,1)}
 @keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.g27 div{transition:none}.g27 div.pop{animation:none}}
 @media (max-width:640px){.board{--cs:calc((100vw - 96px) / 27);--gp:1px;--bg9:7px;padding:6px;display:block;width:max-content;max-width:100%}.g27 div{border-radius:2px}}
@@ -82,7 +82,6 @@ select{font:inherit;font-size:15px;min-height:40px;padding:0 10px;border:1px sol
 <body>
 <main>
   <div class="frame top">
-    <p class="eyebrow">Try it out</p>
     <h1>Try it out</h1>
     <p class="lede" style="max-width:760px">Every page of the poem is 729 numbers. Draw a route across one, or try a shape. We read the letters along your route and check them against a Kannada dictionary, and against 200 shuffles of the same letters.</p>
   </div>
