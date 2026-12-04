@@ -1,5 +1,7 @@
 # Adversarial check of the paper, 4 December 2026: what was changed
 
+This is the first of two checks made that day. Counts in it are those of that time; `verify_20261204b_response.md` gives the second check and the present counts.
+
 Two language models, ChatGPT and Gemini, were each asked to check every factual sentence and number of `docs/PAPER.md` against the grids, the passage table and the source pages, working separately and writing their own code. Their reports are `verify_20261204_chatgpt.md` and `verify_20261204_gemini.md`. They describe the paper and data as they stood before the corrections below; file paths in them refer to the research workspace, most of which is not in this repository. Each finding was re-checked against the data before anything was changed.
 
 | Finding (both reports unless noted) | Checked | Change |

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://siribhoovalaya.goatcounter.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://siribhoovalaya.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- seo -->
-<meta name="description" content="One chapter of the Siribhoovalaya, decoded from its number grids: each verse in Kannada, Roman letters and English, with a link to suggest corrections.">
+<meta name="description" content="One chapter of the Siribhoovalaya, decoded from its number grids: the verses in Kannada and Roman letters with a rough machine English draft, and a link to suggest corrections.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Siribhūvalaya">
-<meta property="og:title" content="Siribhūvalaya chapter: Kannada text and English translation"><meta property="og:description" content="One chapter of the Siribhoovalaya, decoded from its number grids: each verse in Kannada, Roman letters and English, with a link to suggest corrections.">
+<meta property="og:title" content="Siribhūvalaya chapter: Kannada text and rough English draft"><meta property="og:description" content="One chapter of the Siribhoovalaya, decoded from its number grids: the verses in Kannada and Roman letters with a rough machine English draft, and a link to suggest corrections.">
 <meta property="og:url" content="https://siribhoovalaya.com/chapter.html"><meta property="og:image" content="https://siribhoovalaya.com/poster.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@the_indophile">
-<meta name="twitter:title" content="Siribhūvalaya chapter: Kannada text and English translation"><meta name="twitter:description" content="One chapter of the Siribhoovalaya, decoded from its number grids: each verse in Kannada, Roman letters and English, with a link to suggest corrections."><meta name="twitter:image" content="https://siribhoovalaya.com/poster.jpg">
+<meta name="twitter:title" content="Siribhūvalaya chapter: Kannada text and rough English draft"><meta name="twitter:description" content="One chapter of the Siribhoovalaya, decoded from its number grids: the verses in Kannada and Roman letters with a rough machine English draft, and a link to suggest corrections."><meta name="twitter:image" content="https://siribhoovalaya.com/poster.jpg">
 <!-- /seo -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Siribhūvalaya chapter: Kannada text and English translation</title>
+<title>Siribhūvalaya chapter: Kannada text and rough English draft</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Kannada:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css?v=12">
@@ -49,6 +49,7 @@
     <nav class="crumb" aria-label="Breadcrumb"><a href="chapters.html">Read the poem</a> / Chapter <span id="crumb"></span></nav>
     <h1 id="title">Chapter</h1>
     <p class="lede" id="summary" style="max-width:820px"></p>
+    <p class="muted small" style="margin-top:-6px">Summary made by machine from the English draft; not checked by a reader.</p>
     <div class="pager"><a class="btn" id="prev" href="#">← Chapter</a><a class="btn" id="next" href="#">Chapter →</a></div>
     <div class="signbar" id="signbar"></div>
   </div>
@@ -60,7 +61,7 @@ const c = Math.min(59, Math.max(1, parseInt(new URLSearchParams(location.search)
 location.replace('chapter-' + c + '.html' + location.hash);  // each chapter now has its own static page
 const FILE = c <= 8 ? '1_8' : c <= 20 ? '9_20' : c <= 33 ? '21_33' : c <= 46 ? '34_46' : '47_59';
 const $ = id => document.getElementById(id);
-document.title = 'Siribhūvalaya chapter ' + c + ': Kannada text and English translation';
+document.title = 'Siribhūvalaya chapter ' + c + ': Kannada text and rough English draft';
 { const l = document.createElement('link'); l.rel = 'canonical'; l.href = 'https://siribhoovalaya.com/chapter-' + c + '.html'; document.head.appendChild(l); }
 $('title').textContent = 'Chapter ' + c; $('crumb').textContent = c;
 $('prev').href = 'chapter.html?c=' + (c - 1); $('prev').textContent = '← Chapter ' + (c - 1);
@@ -82,7 +83,7 @@ function render(VERSES) {
       <div class="tr"><span class="tag">Rough machine translation</span><div class="mt"></div></div>
       <div class="add"><a class="linkbtn" target="_blank" rel="noopener">Suggest a correction</a></div></div>`;
     d.querySelector('.kn').textContent = v.kannada || ''; d.querySelector('.ro').textContent = v.restored || v.words || '';
-    d.querySelector('.mt').textContent = v.translation || '';
+    d.querySelector('.mt').textContent = v.translation || ''; if (!(v.translation || '').trim()) d.querySelector('.tr .tag').textContent = 'No English draft yet';
     d.querySelector('.add a').href = issue(v);
     if (v.corrected_by && v.corrected_by.length) { const c = document.createElement('span'); c.className = 'small muted'; c.textContent = ' · Corrected by ' + v.corrected_by.map(u => '@' + u).join(', '); d.querySelector('.add').appendChild(c); }
     box.appendChild(d);

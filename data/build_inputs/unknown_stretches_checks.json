@@ -1,0 +1,231 @@
+{
+"U14-E3-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U15-E4-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U16-S5-a": {
+"known_upward": 0.007,
+"tests_passed": []
+},
+"U20-E2-a": {
+"known_upward": 0.826,
+"tests_passed": []
+},
+"U21-E2-a": {
+"known_upward": 0.818,
+"tests_passed": []
+},
+"U22-E2-a": {
+"known_upward": 0.981,
+"tests_passed": []
+},
+"U23-E9-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U24-E2-a": {
+"known_upward": 0.84,
+"tests_passed": []
+},
+"U24-E8-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U24-E9-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U24-S9-a": {
+"known_upward": 0.113,
+"tests_passed": []
+},
+"U25-E6-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U26-E3-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U27-E2-a": {
+"known_upward": 0.591,
+"tests_passed": []
+},
+"U27-E7-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U27-S1-a": {
+"known_upward": 0.073,
+"tests_passed": []
+},
+"U28-E5-a": {
+"known_upward": 0.0,
+"tests_passed": [
+"metre",
+"sounds"
+]
+},
+"U28-E6-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U28-S1-a": {
+"known_upward": 0.087,
+"tests_passed": []
+},
+"U29-E2-a": {
+"known_upward": 0.254,
+"tests_passed": []
+},
+"U32-S3-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U34-E4-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U35-E11-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U35-S10-a": {
+"known_upward": 0.059,
+"tests_passed": []
+},
+"U36-E1-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U37-E2-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U37-E8-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U37-S7-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U40-S12-a": {
+"known_upward": 0.135,
+"tests_passed": []
+},
+"U40-S4-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U44-E3-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U44-E9-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U44-S2-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U45-E1-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U45-E2-a": {
+"known_upward": 0.039,
+"tests_passed": [
+"grammar",
+"words"
+]
+},
+"U45-S2-a": {
+"known_upward": 0.0,
+"tests_passed": [
+"grammar",
+"words"
+]
+},
+"U47-S1-a": {
+"known_upward": 0.272,
+"tests_passed": [
+"sounds",
+"words"
+]
+},
+"U47-S10-a": {
+"known_upward": 0.039,
+"tests_passed": []
+},
+"U47-S2-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U48-S5-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U49-E3-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U49-E4-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U49-S2-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U50-E8-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U51-S2-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U54-S1-a": {
+"known_upward": 0.078,
+"tests_passed": [
+"sounds",
+"words"
+]
+},
+"U55-E12-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U56-E7-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U58-E2-a": {
+"known_upward": 0.093,
+"tests_passed": [
+"grammar",
+"words"
+]
+},
+"U58-S2-a": {
+"known_upward": 0.0,
+"tests_passed": [
+"sounds",
+"words"
+]
+},
+"U59-S2-a": {
+"known_upward": 0.0,
+"tests_passed": []
+},
+"U59-S6-a": {
+"known_upward": 0.0,
+"tests_passed": []
+}
+}

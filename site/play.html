@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://siribhoovalaya.goatcounter.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://siribhoovalaya.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- seo -->
-<meta name="description" content="Draw a route across a real page of the Siribhūvalaya, mark a stretch of letters, and see whether it reads as Kannada or as chance.">
+<meta name="description" content="Draw a route across a real page of the Siribhūvalaya, mark a stretch of letters, and test it against 200 shuffles of the same letters.">
 <link rel="canonical" href="https://siribhoovalaya.com/play.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Siribhūvalaya">
-<meta property="og:title" content="Try it out: read a Siribhūvalaya page yourself"><meta property="og:description" content="Draw a route across a real page of the Siribhūvalaya, mark a stretch of letters, and see whether it reads as Kannada or as chance.">
+<meta property="og:title" content="Try it out: read a Siribhūvalaya page yourself"><meta property="og:description" content="Draw a route across a real page of the Siribhūvalaya, mark a stretch of letters, and test it against 200 shuffles of the same letters.">
 <meta property="og:url" content="https://siribhoovalaya.com/play.html"><meta property="og:image" content="https://siribhoovalaya.com/poster.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@the_indophile">
-<meta name="twitter:title" content="Try it out: read a Siribhūvalaya page yourself"><meta name="twitter:description" content="Draw a route across a real page of the Siribhūvalaya, mark a stretch of letters, and see whether it reads as Kannada or as chance."><meta name="twitter:image" content="https://siribhoovalaya.com/poster.jpg">
+<meta name="twitter:title" content="Try it out: read a Siribhūvalaya page yourself"><meta name="twitter:description" content="Draw a route across a real page of the Siribhūvalaya, mark a stretch of letters, and test it against 200 shuffles of the same letters."><meta name="twitter:image" content="https://siribhoovalaya.com/poster.jpg">
 <!-- /seo -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Try it out: read a Siribhūvalaya page yourself</title>
@@ -121,7 +121,7 @@ select{font:inherit;font-size:15px;min-height:40px;padding:0 10px;border:1px sol
       <div class="result" id="result" hidden>
         <p class="verdict" id="verdict"></p>
         <p class="small muted" id="vline" style="margin:0"></p>
-        <div class="nums"><div><b id="you">–</b><span>of letters in words</span></div><div><b id="shf">–</b><span>shuffles, on average</span></div><div><b id="beat">–</b><span>shuffles beaten</span></div></div>
+        <div class="nums"><div><b id="you">–</b><span>of sounds in words</span></div><div><b id="shf">–</b><span>shuffles, on average</span></div><div><b id="beat">–</b><span>shuffles beaten</span></div></div>
         <svg class="hist" id="hist" viewBox="0 0 320 84" aria-label="How the shuffles scored"></svg>
         <ul class="words" id="words"></ul>
       </div>
@@ -132,7 +132,7 @@ select{font:inherit;font-size:15px;min-height:40px;padding:0 10px;border:1px sol
       <details class="how">
         <summary>How the check works</summary>
         <p style="margin-top:10px">Each number is a sound. We join the sounds into letters, then find the Kannada words of six sounds or more that fit, without overlapping. The score is the share of sounds that fall inside words.</p>
-        <p>Then we shuffle the same letters 200 times and score each shuffle. Real text in reading order beats every shuffle. Letters in a random order do not. The poem's own route beats them all.</p>
+        <p>Then we shuffle the same letters 200 times and score each shuffle. Text in reading order scores above almost all of its shuffles. Letters in a random order do not. On a short stretch a high score can be chance.</p>
         <p>Dictionary: the Alar Kannada dictionary by V. Krishna (ODbL) and Wiktionary Kannada (CC BY-SA), 114,365 words.</p>
       </details>
     </aside>
@@ -348,7 +348,7 @@ select{font:inherit;font-size:15px;min-height:40px;padding:0 10px;border:1px sol
     for (let k = 0; k < 200; k++) { scores.push(cover(soundString(shuffled(us)), false).score); if (k % 25 === 24) await new Promise(r => setTimeout(r, 0)); }
     const beat = scores.filter(x => x < real.score).length, mean = scores.reduce((x, y) => x + y, 0) / 200, top = Math.max(...scores);
     const yes = beat === 200 && real.score > 0;
-    $('verdict').textContent = yes ? 'This reads as Kannada.' : beat >= 190 ? 'Better than most shuffles, but not all.' : 'This looks like chance.';
+    $('verdict').textContent = yes ? 'This scores above all 200 shuffles.' : beat >= 190 ? 'Better than most shuffles, but not all.' : 'This does not stand out from the shuffles.';
     $('verdict').className = 'verdict' + (yes ? ' yes' : '');
     $('vline').textContent = yes ? 'Your letters beat every one of 200 shuffles.' : beat >= 190 ? 'Some shuffles score as well. It could be luck.' : 'Shuffled letters find as many words as yours do.';
     $('you').textContent = pct(real.score); $('shf').textContent = pct(mean); $('beat').textContent = beat + ' of 200';

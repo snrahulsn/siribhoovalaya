@@ -1,9 +1,11 @@
 # Siribhūvalaya — the numbers, the letters, the hidden texts
 
 The Siribhūvalaya is a Kannada Jain poem attributed to Ācārya Kumudendu, written entirely in numbers from 1 to 64,
-set in grids of 27 × 27. This repository holds an independent digital reading of the whole poem, made with
-Claude: every grid, its reading order, every verse in letters with a first English draft, and 600 passages
-from 33 other works spelled by letters at fixed places in its lines (`site/data/hidden_passages.json`).
+set in grids of 27 × 27. The way to read it, and the text of chapters 1 to 33, are the work of Yellappa Shastri, Karlamangalam Srikantaiah and
+K. Ananthasubba Rao. This repository holds a digital reading of the whole poem built on theirs, made with AI models:
+every grid, its reading order, every verse in letters (20,611 of the 20,640 with a first machine English draft), and
+601 passages spelled by letters at fixed places in its lines: 598 matched to 32 other works and sources, three with no
+book identified (`site/data/hidden_passages.json`).
 
 Website and film: [siribhoovalaya.com](https://siribhoovalaya.com) · Paper (Zenodo): [doi:10.5281/zenodo.24250246](https://doi.org/10.5281/zenodo.24250246)
 
@@ -11,15 +13,16 @@ Website and film: [siribhoovalaya.com](https://siribhoovalaya.com) · Paper (Zen
 
 | File | What it holds |
 |---|---|
-| `grids.csv` | Every number grid: one row per grid row (27 numbers), 1,268 pages, 59 chapters. `?` marks a cell that could not be read (about 4 in 1,000). |
+| `grids.csv` | Every number grid: one row per grid row (27 numbers), 1,268 pages, 59 chapters. `?` marks a cell that could not be read (about 4 in 1,000); six cells hold a number above 64 and are treated as unread. |
 | `order.csv` | The reading rank of every cell, in the same layout as `grids.csv` (0 = read first in the chapter). |
-| `verses.csv` | Each verse as a run of reading ranks (`first_rank` to `last_rank`). 20,640 verses and lines. |
+| `verses.csv` | Each verse as a run of reading ranks (`first_rank` to `last_rank`), with `kind` (long or short). 20,640 verses and lines. |
 | `symbols.csv` | The sound of each number: 27 vowels, 33 consonants and 4 sounds that follow a vowel. |
-| `siribhuvalaya.csv` | Every verse in Kannada letters, in Roman letters split into words, and a machine English draft (not checked by a reader). |
-| `hidden_passages.csv` | All 600 hidden passages: chapter, letter position, direction, source and verse, the source letters beside the grid letters, the share of grid letters that match, and the grid cell of every letter. `reference_status` marks the 69 rows that have no verse reference. Rebuilt by `scripts/build_hidden_passages.py` from `data/build_inputs/`. |
-| `hidden_texts.csv` | 68 passages spelled by one letter from each verse (64 distinct verses: 34 of the Bhagavad Gītā, 25 from Jain texts, 5 headed Śrutāvatāra), with the rule, the grid letters beside the source letters, and the scores. 67 pass all four checks; the five Śrutāvatāra verses are weak (64 % against the noisy print). |
+| `siribhuvalaya.csv` | Every verse in Kannada letters, in Roman letters split into words, and a machine English draft (not checked by a reader; 29 verses have none). |
+| `hidden_passages.csv` | All 601 hidden passages: chapter, letter position, direction, source and verse, the source letters beside the grid letters, the share of grid letters that match, and the grid cell of every letter. `reference_status` marks the 66 rows with no verse reference and the 3 with no book identified. Rebuilt from `data/build_inputs/` by `scripts/build_hidden_passages.py` (which writes `site/data/hidden_passages.json`) and then `scripts/build_data_zip.py` (which writes this CSV from it). |
+| `untraced_stretches.csv` | 47 stretches at the same letter positions that pass a repetition test but match no book we have: chapter, position, grid letters, cells, and the share already inside listed passages. Not among the 601; some may be chance. Written by `scripts/build_untraced.py`. |
+| `hidden_texts.csv` | 68 passages spelled by one letter from each verse (64 distinct verses: 34 of the Bhagavad Gītā, 25 from Jain texts, 5 headed Śrutāvatāra), with the rule, the grid letters beside the source letters, and the scores. 67 pass all four checks; the five Śrutāvatāra verses are weak (64 % against the noisy print). The paper leaves that text out of the 601 passages: it is most likely the 2007 editors' own reading of this strand, not an outside work. |
 
-`docs/PAPER.md` is the paper: what we observed, how, and where we may be wrong. `docs/checks/verify_20261204_*.md` are two adversarial checks of the paper against the data, by ChatGPT and Gemini, with what was changed in response. `docs/certification.md` says what was confirmed and how; `docs/checks/` holds the independent audits that rebuilt
+`docs/PAPER.md` is the paper: what we observed, how, and where we may be wrong. `docs/checks/verify_20261204_*.md`, `verify_20261204b_*.md`, `verify_20261204c_*.md`, `verify_20261204d_*.md`, `verify_20261204e_*.md`, `verify_20261204f_*.md` and `verify_20261204g_*.md` are seven rounds of adversarial checks of the paper, the data and the site, by ChatGPT and Gemini, each with what was changed in response. `scripts/check_positions.py`, `check_identity.py`, `check_cards.py` and `check_ch20_demo.py` re-check the passage table and the site's examples against the grids; `scripts/check_the_checks.py` alters the data in 31 ways and confirms that each check then fails. `docs/certification.md` says what was confirmed and how; `docs/checks/` holds the independent audits that rebuilt
 every hidden text from the raw numbers and tested it against 1,000 shuffles and 1,000 decoy verses.
 
 ## Tools (`siritools/`, Python 3.9+, standard library only)
@@ -43,9 +46,9 @@ modules for use from Python. The alignment is a plain one for exploring; the cer
 
 ## Sources
 
+- The printed edition of chapters 1-8: the grids of chapters 1-8 in `data/grids.csv` come from its number sheets.
 - National Archives of India, Abhilekh Patal, Accession 507: item NAIDLB00002349 (chapters 1-20), item NAIDLB00002350
-  (chapters 21-40) and item NAIDLB00002351 (chapters 41-59). The grids in `data/grids.csv` are read from these scans.
-- The printed edition of chapters 1-8, used to calibrate the reading of the numbers.
+  (chapters 21-40) and item NAIDLB00002351 (chapters 41-59). The grids of chapters 9-59 are transcribed from these papers.
 
 ## How the reading works
 

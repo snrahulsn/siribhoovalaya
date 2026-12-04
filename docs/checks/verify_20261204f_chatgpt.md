@@ -1,0 +1,30 @@
+# Adversarial verification — 4 December 2026
+
+Read the current repository without writing to it. Ran all scripts on a disposable copy, without network access.
+
+| Item | Verdict | Evidence |
+|---|---|---|
+| Response: `check_positions.py` | PASS | Duplicate cells, reversed or duplicated line-strand unknowns, and an unrelated adjacent unknown are rejected. All 601 published rows pass. |
+| Response: paper §2 | PASS | The text now distinguishes readable cells from 19 listed unreadable cells. Seventeen are on verse or half-verse picks; rows 245 and 477 are the two line-strand cases. Their `?` cells have ranks 20246 and 6122, immediately before picked signs 62 and 61 at ranks 20247 and 6123. Those signs are the final picked letter of lines 463 and 118 (one-based) in chapters 30 and 50. |
+| Response: `check_cards.py` | PASS | Every populated grid letter requires a verse index; the pair indices are consecutive, and work/verse labels match `data/hidden_texts.csv`. All 68 cards and 3,552 grid letters pass. |
+| Response: `check_ch20_demo.py` | PASS | Marks on empty places are rejected. All 46 published verse records pass. |
+| Response: hidden-text titles and lede | PARTIAL | The page, Open Graph and Twitter titles now say “nearly all”; the lede still makes the two inaccurate claims quoted below. |
+| Response: paper §§4A and 5 | PASS | Section 4A says all 113 first-letter passages come from Prakrit works; the data has 113 under that rule. Section 5 identifies 476 as an earlier state of the first search. |
+| Response: zip guide | PASS | The archive README includes “line, verse or half-verse” and gives 601, 598, 32, 3, and 66 correctly. |
+| Required scripts and archive | PASS | All builders, validators and 39 unit tests exit 0 with no changed files. `check_the_checks.py` rejects all 21 mutations and restores the files. The hidden-passages JSON is byte-identical; two zip builds give repository SHA-256 `86680aa64384016ea026cf4027baed2c1d85efd367cce376a910b179dd444aa8`. All 27 archive members match the repository archive; all 26 with repository file counterparts match those files. |
+| Paper §§2, 4A, 5 opening, 7 and PDF | PASS | Counts and qualifications agree with the published data and the stated scope of the checks. `PAPER.pdf` carries the same checked wording. Section 7's wider-search claims agree with `docs/certification.md` and the research ledger; the absent 942-text library cannot be independently re-run here. |
+| Site, `llms.txt`, footer and README | BLOCKING | The site claims quoted below need correction. Other reviewed counts, film availability and credit text agree with the paper and data. |
+
+## BLOCKING corrections
+
+1. **`site/read.html`, step 2.** “Inside a block, start in the middle of the top row and step diagonally up and right, wrapping at the edges, until all 81 cells are read.” This omits the necessary collision step: the published chapter-15 path goes from `[10,3]` to `[11,3]` after its ninth cell, rather than continuing diagonally. Replace that sentence with: **“Inside a block, start in the middle of the top row. Step diagonally up and right, wrapping at the edges; when the next cell has already been read, step down instead. Continue until all 81 cells are read.”** `README.md` already describes the collision step.
+2. **`site/index.html`, introductory paragraph.** “Hidden inside, read down or up the edges of its lines, are about 600 passages, all but three matched to one of more than 20 books, among them the Bhagavad Gītā and Jain scriptures.” The book claim is false: rows 46–47 are a common *oṃkāra* verse with no identified book, and rows 303 and 378 are named hymn/prayer sources without a book identified in the table. Replace the whole sentence with: **“At fixed positions in successive lines, verses or half-verses, read down or up, are 601 candidate passages: 598 matched to 32 named works and sources and three with no source identified. They include the Bhagavad Gītā and Jain texts.”** Keep the existing link on “601 candidate passages”.
+3. **`site/texts.html`, lede.** “Take one letter from each line, verse or half-verse of a chapter, such as the last, and read them in order.” Twenty-two published rows use a **two-sound** rule; row 327 includes two vowel sounds in one pick. “All but three are matched to one of more than 20 books, among them the Bhagavad Gītā, the Nītisāra and Jain hymns.” repeats the book overclaim above. Replace the lede's first three sentences with: **“Take a fixed letter position, or sometimes two sounds, from successive lines, verses or half-verses of a chapter, and read them in order. In 58 of the 59 chapters this yields 601 candidate passages: 598 matched to 32 named works and sources, and three with no source identified.”** The existing final sentence about downward and upward reading can stay.
+
+## MINOR correction
+
+- `check_cards.py` still accepts punctuation added to a non-picked verse unit: appending `:` to the first unit of card 0's first verse leaves the validator at exit 0, with the altered file restored afterward. Compare every stored unit with the reconstructed verse units, instead of using `bare()` to erase `?:…` when checking the record. This exposes no error in the published card data.
+
+## Commands run
+
+All shell commands used the required `rtk` prefix. `rtk proxy rsync -a --exclude=.git --exclude=site/img --exclude='site/*.jpg' …/github_repo/ ./repo_copy/`; on the copy, `python3 scripts/build_hidden_passages.py`, `check_positions.py`, `check_identity.py`, `check_cards.py`, `check_ch20_demo.py`, `check_the_checks.py`, `build_untraced.py`, `build_chapter_pages.py`, `python3 -m unittest`, and `build_data_zip.py` twice, with file hashes before and after every command. Also ran `rtk proxy python3 inspect_data.py`, `rtk proxy python3 inspect_two_sounds.py`, `rtk proxy python3 probe_minor.py`, `rtk proxy pdftotext -layout docs/PAPER.pdf /private/tmp/adv7-paper.txt`, and read the named paper, site, response, check, archive and ledger files using `rtk cat`, `rtk proxy sed`, and `rtk proxy rg`. The verification harness initially had an archive-path mapping error; the corrected member comparison passed.

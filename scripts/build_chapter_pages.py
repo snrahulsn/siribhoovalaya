@@ -23,8 +23,8 @@ for f in FILES:
         verses.setdefault(v["chapter"], []).append(v)
 
 esc = lambda s: html.escape(s or "", quote=True)
-GENERIC_DESC = "One chapter of the Siribhoovalaya, decoded from its number grids: each verse in Kannada, Roman letters and English, with a link to suggest corrections."
-GENERIC_TITLE = "Siribhūvalaya chapter: Kannada text and English translation"
+GENERIC_DESC = "One chapter of the Siribhoovalaya, decoded from its number grids: the verses in Kannada and Roman letters with a rough machine English draft, and a link to suggest corrections."
+GENERIC_TITLE = "Siribhūvalaya chapter: Kannada text and rough English draft"
 
 
 def issue(c, v):
@@ -36,16 +36,18 @@ def issue(c, v):
 def verse_html(c, v):
     by = v.get("corrected_by") or []
     credit = f'<span class="small muted"> · Corrected by {esc(", ".join("@" + u for u in by))}</span>' if by else ""
+    tr = (f'<div class="tr"><span class="tag">Rough machine translation</span><div class="mt">{esc(v.get("translation"))}</div></div>' if (v.get("translation") or "").strip()
+          else '<div class="tr"><span class="tag">No English draft yet</span><div class="mt"></div></div>')
     return (f'<article class="v" id="v{v["n"]}"><div class="n"><a href="#v{v["n"]}" title="Link to this verse" style="text-decoration:none">{v["n"]}</a></div><div>'
             f'<div class="kn">{esc(v.get("kannada"))}</div><div class="ro">{esc(v.get("restored") or v.get("words"))}</div>'
-            f'<div class="tr"><span class="tag">Rough machine translation</span><div class="mt">{esc(v.get("translation"))}</div></div>'
+            f'{tr}'
             f'<div class="add"><a class="linkbtn" target="_blank" rel="noopener" href="{esc(issue(c, v))}">Suggest a correction</a>{credit}</div></div></article>')
 
 
 def page(c):
     summary = chapters[c - 1]["s"]
-    title = f"Siribhūvalaya chapter {c}: Kannada text and English translation"
-    desc = f"Chapter {c} of the Siribhūvalaya (Siribhoovalaya), decoded from its number grids into Kannada with an English draft. {summary}"
+    title = f"Siribhūvalaya chapter {c}: Kannada text and rough English draft"
+    desc = f"Chapter {c} of the Siribhūvalaya (Siribhoovalaya), decoded from its number grids into Kannada with a rough machine English draft. Machine summary, not checked: {summary}"
     url = f"{BASE}chapter-{c}.html"
     out = tpl.replace(GENERIC_TITLE, esc(title)).replace(GENERIC_DESC, esc(desc))
     out = out.replace(f'content="{BASE}chapter.html"', f'content="{url}"')
@@ -57,6 +59,7 @@ def page(c):
     <p class="eyebrow"><a href="chapters.html" style="text-decoration:none">Read the poem</a> / Chapter {c}</p>
     <h1>Chapter {c}</h1>
     <p class="lede" style="max-width:820px">{esc(summary)}</p>
+    <p class="muted small" style="margin-top:-6px">Summary made by machine from the English draft; not checked by a reader.</p>
     <div class="pager">{prev}{nxt}</div>
     <div class="signbar"><span>Read Old Kannada? Every verse has a link to suggest a correction.</span></div>
   </div>

@@ -91,11 +91,51 @@ def _ident(s, t):
         return max(sum(b.size for b in difflib.SequenceMatcher(None, s, t[j:j + len(s)], autojunk=False).get_matching_blocks()) / max(1, len(s))
                    for j in range(len(t) - len(s) + 1))
     return sum(b.size for b in difflib.SequenceMatcher(None, s, t, autojunk=False).get_matching_blocks()) / max(1, len(s))  # share of grid letters
+# The Gītā reference text: GRETIL, sounds only, one half-verse per line; a line ending 'cc' closes a verse.
+# Line-end marks ('aa', 'cc') and speaker lines (… uvāca) are not verse text and are left out of the clean text.
+_G = ROOT / 'bhagavadgita_gretil.txt'
+_CNT = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78]
+_LAB = [f'{c + 1}.{v + 1}' for c in range(18) for v in range(_CNT[c])]
+_GS, _GO, _GV, _k, _cur = '', [], [], 0, ''
+for _ln in _G.read_text(encoding='utf-8').split('\n')[2:]:  # the first two lines are the file header
+    _GS += _norm(_ln); _GO += [_k] * len(_ln)
+    if not (_ln.endswith('uvāca') and len(_ln) < 30): _cur += re.sub('(aa|cc)$', '', _ln)
+    if _ln.endswith('cc'): _GV.append(_cur); _cur = ''; _k += 1
+assert _k == 700 and len(_GV) == 700
+def _gita_locate(r):
+    """Verse number(s) of a Gītā row that has none, from where its source letters stand in the GRETIL text."""
+    t = _norm(r['text'])
+    m = difflib.SequenceMatcher(None, _GS, t, autojunk=False).find_longest_match(0, len(_GS), 0, len(t))
+    if m.size < 12: return
+    j = m.a - m.b
+    a, b = _GO[max(j, 0)], _GO[min(j + len(t) - 1, len(_GO) - 1)]
+    r['loc'] = 'v. ' + (_LAB[a] if a == b else f'{_LAB[a]}–{_LAB[b]}')
+def _gita_clean(r):
+    """Replace the source excerpt of a Gītā row by the clean verse text that its grid letters match best."""
+    v = re.findall(r'\d+\.\d+', r['loc'])
+    a, b = _LAB.index(v[0]), _LAB.index(v[-1])
+    lo, hi = max(0, a - 1), min(699, b + 1)
+    span = ''.join(_GV[lo:hi + 1])  # the verse(s) and one neighbour on each side
+    sn, tn, n = _norm(r['read']), _norm(span), len(_norm(r['read']))
+    assert len(tn) == len(span)
+    j = 0 if len(tn) <= n else max(range(len(tn) - n + 1), key=lambda j: sum(x.size for x in difflib.SequenceMatcher(None, sn, tn[j:j + n], autojunk=False).get_matching_blocks()))
+    r['text'] = span[j:j + n]
+    # the address names every verse the excerpt touches
+    touched, at = [], 0
+    for k in range(lo, hi + 1):
+        if at < j + len(r['text']) and at + len(_GV[k]) > j: touched.append(k)
+        at += len(_GV[k])
+    r['loc'] = 'v. ' + (_LAB[touched[0]] if len(touched) == 1 else f'{_LAB[touched[0]]}–{_LAB[touched[-1]]}')
 for r in rows:
     toks = [list(map(int, t.split('.'))) for t in r['cells'].split()]
     r['read'] = ''.join(SYM.get(int(v), '?') if (v := GRID[(c, sh, rw)][col - 1]).isdigit() else '?'
                         for c, sh, rw, col in ([r['ch'][0], *t] if len(t) == 3 else t for t in toks))
     r['n'] = len(toks)
+    if r['book'] == 'Bhagavad Gītā':
+        if not re.search(r'\d+\.\d+', r['loc']): _gita_locate(r)
+        if re.search(r'\d+\.\d+', r['loc']) and 'anthology' not in r['loc']: _gita_clean(r)
+        elif 'anthology' in r['loc']:  # matched no Gītā verse: a verse of the anthology itself
+            r['book'], r['loc'] = 'Mahāsubhāṣita-saṃgraha (anthology)', r['loc'].replace('anthology sequence ', '')
     r['_id'] = _ident(r['read'], r['text']); r['id'] = round(r['_id'], 2)
 rows = [r for r in rows if r['_id'] >= 0.6]  # retention bar of the passage table
 # The 'Śrutāvatāra' rows match a Kannada text printed in the appendix of the 2007 Siribhūvalaya edition itself
@@ -151,6 +191,19 @@ for r in rows:
         r['book'] = 'Vaiṣṇava prayer verse (smṛte sakala-kalyāṇa)'  # a stock verse; the matched file was Madhva's work
     elif r['book'] == 'Ṣaṭkhaṇḍāgama (Dhavalā)':
         r['book'] = 'Dhavalā edition (quoted verses)'
+    elif r['book'] == 'Samayasāra' and r['loc'] == 'single text v. 21':
+        r['loc'] = 'gāthā 18 (21 in Jayasena’s numbering)'  # the source page prints both numbers: (18) and ॥21॥
+# Whole-book-search rows carry the name of the first library file that matched. Where the matched letters stand
+# in the Jinasahasranāma (which the Ādipurāṇa contains and the anthologies reprint), name that hymn.
+_J = _norm((ROOT / 'jinasahasranama.txt').read_text(encoding='utf-8').replace('\n', ''))
+for r in rows:
+    if r['set'] == 'search' and r['book'] in ('Ādipurāṇa', 'Jain hymn anthology', 'Vimal Bhakti Saṅgrah', 'Uttarapurāṇa'):
+        t = _norm(r['text'])
+        m = difflib.SequenceMatcher(None, _J, t, autojunk=False).find_longest_match(0, len(_J), 0, len(t))
+        j = max(0, m.a - m.b)
+        if m.size >= 12 and _ident(t, _J[j:j + len(t)]) >= 0.75: r['book'] = 'Jinasahasranāma'
+    if 'oṃkārāyanamo' in _norm(r['text']) or 'viṃdusayuktanity' in _norm(r['text']) or 'bindusaṃyuktaṃnity' in _norm(r['text']):
+        r['book'] = 'Oṃkāra verse (oṃkāraṃ bindusaṃyuktaṃ)'  # a common benediction verse printed in many books
 rows.sort(key=lambda r: (r['ch'][0], r['where'], r['book']))
 # Attach each letter-by-letter entry of hidden_texts.json (tiles, meaning, grid viewer) to its passage row.
 HT = json.load(open(OUT.parent / 'hidden_texts.json', encoding='utf-8'))
@@ -168,33 +221,14 @@ for i, h in enumerate(HT):
         if ('up' in h['rule']) == (r['dir'] == 'up'): s += 1
         return s
     best = max(cand, key=score, default=None)
-    if best and score(best) >= 4: best['hx'] = i
+    fam = lambda b: re.sub(r'[^a-zāīūṛṃṇśṣ]', '', b.split(', ')[-1].split(' (')[0].lower())[:8]
+    same = best and (fam(best['book']) == fam(book) or all('Jinasahasranāma' in b for b in (best['book'], book)) or all('irvāṇa' in b for b in (best['book'], book)))
+    if best and score(best) >= 4 and same: best['hx'] = i  # never under a row that names another book
     else: miss.append((h['work'], h['verse'], h['chapters'], best and score(best)))
 print('detail attached', len(HT) - len(miss), 'missed', miss)
-# Gītā rows from the whole-book search carry no verse number. Locate each in the GRETIL Gītā text
-# (700 verses, each ending in '||'), and record the verse(s) its 40 letters come from.
-_G = ROOT / 'bhagavadgita_gretil.txt'
-_CNT = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78]
-_LAB = [f'{c + 1}.{v + 1}' for c in range(18) for v in range(_CNT[c])]
-_GS, _GO, _k = '', [], 0
-for _ln in _G.read_text().split('\n'):
-    _GS += _norm(_ln); _GO += [_k] * len(_ln)
-    if _ln.endswith('cc'): _k += 1
-assert _k == 700
 for r in rows:
-    if r['book'] != 'Bhagavad Gītā' or (r['loc'] and 'anthology' not in r['loc']): continue
-    t = _norm(r['text'])
-    m = difflib.SequenceMatcher(None, _GS, t, autojunk=False).find_longest_match(0, len(_GS), 0, len(t))
-    if m.size < 12: continue
-    j = m.a - m.b
-    a, b = _GO[max(j, 0)], _GO[min(j + len(t) - 1, len(_GO) - 1)]
-    r['loc'] = 'v. ' + (_LAB[a] if a == b else f'{_LAB[a]}–{_LAB[b]}')
-# A row still carrying an anthology sequence number did not match any Gītā verse: it is a verse of the
-# Mahāsubhāṣita-saṃgraha anthology itself, not of the Gītā.
-for r in rows:
-    if r['book'] == 'Bhagavad Gītā' and 'anthology' in r['loc']:
-        r['book'], r['loc'] = 'Mahāsubhāṣita-saṃgraha (anthology)', r['loc'].replace('anthology sequence ', '')
-for r in rows: r.pop('_id', None)
+    r.pop('_id', None)
+    if r['book'] == 'Other': r['loc'] = ''  # the book is not identified, so a verse number says nothing
 OUT.write_text(json.dumps({'sources': {str(V4.name): hashlib.sha256(V4.read_bytes()).hexdigest(), str(K5.name): hashlib.sha256(K5.read_bytes()).hexdigest()}, 'rows': rows}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 books = sorted({r['book'] for r in rows if r['book'] != 'Other'})
 print(sum('new' in r for r in rows), 'new;', len(rows), 'rows;', len(books), 'named books;', len({c for r in rows for c in r['ch']}), 'chapters; min id', min(r['id'] for r in rows if r['id'] is not None), sum(r['id'] is None for r in rows), OUT.stat().st_size)
