@@ -1,6 +1,6 @@
 # Siribhūvalaya (Siribhoovalaya, Siribhuvalaya, ಸಿರಿಭೂವಲಯ)
 
-> A Kannada Jain poem of more than 20,000 verses attributed to Ācārya Kumudendu (the poem names a ninth-century king; its contents point later), written entirely in numbers 1–64 on 27×27 grids (1,268 pages). This site has every grid, the decoded Kannada text of all 59 chapters with first English drafts (29 of 20,640 verses have none), the hidden texts (Bhagavad Gītā and Jain verses read down or up the chapters), and the film (part 1; part 2 is not public yet). The reading method and the text of chapters 1–33 are the work of Yellappa Shastri, Karlamangalam Srikantaiah and K. Ananthasubba Rao. AI was used to transcribe the later grids, extend the search for hidden texts and draft the English, which is rough.
+> A Kannada Jain poem of more than 20,000 verses attributed to Ācārya Kumudendu (the poem names a ninth-century king; its contents point later), written entirely in numbers 1–64 on 27×27 grids (1,268 pages). This site has every grid, the decoded Kannada text of all 59 chapters with first English drafts (29 of 20,640 verses have none), the hidden texts (Bhagavad Gītā and Jain verses read down or up the chapters), and the film (two parts). The reading method and the text of chapters 1–33 are the work of Yellappa Shastri, Karlamangalam Srikantaiah and K. Ananthasubba Rao. AI was used to transcribe the later grids, extend the search for hidden texts and draft the English, which is rough.
 
 ## Pages
 - [How it's read](https://siribhoovalaya.com/read.html): 64 sounds numbered 1–64; a diagonal magic-square walk inside each 9×9 square with a key per chapter (50 chapters), or across the whole 27×27 page (9 chapters).
@@ -8,7 +8,7 @@
 - [Hidden texts](https://siribhoovalaya.com/texts.html): 601 passages, 598 of them matched to 32 named works and sources and three with no book identified, read down or up fixed letter positions in 58 of the 59 chapters; full table at data/hidden_passages.json.
 - [Try it out](https://siribhoovalaya.com/play.html): read a page along any route and test it against shuffles.
 - [Video, part 1](https://youtu.be/5zayw_RwuP8): Siribhūvalaya: Decoding a 9th-Century Jain Cipher with AI (17 min).
-- [Video, part 2](https://youtu.be/dwue4xOB1Uo): Siribhūvalaya Part 2: 600 Hidden Passages in a Poem Written in Numbers (24 min; not public yet).
+- [Video, part 2](https://youtu.be/dwue4xOB1Uo): Siribhūvalaya Part 2: 600 Hidden Passages in a Poem Written in Numbers (24 min).
 
 ## Data
 - [Download (zip)](https://siribhoovalaya.com/siribhuvalaya-data.zip): grids, decoded text, hidden texts, certification and audits.
