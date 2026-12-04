@@ -1,7 +1,7 @@
 window.SITE_REPO = 'https://github.com/snrahulsn/siribhoovalaya';
 // Shared header and footer for every page; marks the current page in the nav.
 (function () {
-  const pages = [["index.html#film", "Video"], ["read.html", "How it's read"], ["chapters.html", "Read the poem"], ["texts.html", "Hidden texts"], ["play.html", "Try it out"]];
+  const pages = [["index.html#film", "Video"], ["read.html", "How it's read"], ["chapters.html", "Read the poem"], ["texts.html", "Hidden texts"], ["date.html", "How old is it?"], ["play.html", "Try it out"]];
   const here = (location.pathname.split("/").pop() || "index.html").replace(/^chapter\.html$/, "chapters.html");
   const nav = pages.map(([href, label]) => `<a href="${href}"${href.split("#")[0] === here ? ' aria-current="page"' : ""}>${label}</a>`).join("") + `<a href="siribhuvalaya-data.zip" download title="Grids, Kannada text, English drafts, hidden texts and checks · zip, 2.8 MB">Download data</a><a class="nav-cta" href="help.html">Help</a>`;
   const ico = {
