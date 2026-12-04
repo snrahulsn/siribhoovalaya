@@ -123,6 +123,16 @@
     <p class="lede" style="max-width:780px">Take one letter from each verse of a chapter, such as the last, and read them in order. In 58 of the 59 chapters those letters spell passages from other books: more than 600 passages from more than 20 books, among them the Bhagavad Gītā, the Nītisāra and Jain hymns. Some run down the first letters, some down the last, and some upward.</p>
   </div>
 
+  <div class="frame sec" id="all" style="padding-top:0">
+    <div class="stats" id="tot"></div>
+    <h2>All hidden passages</h2>
+    <p class="muted" style="max-width:780px">Every passage we found, matched letter by letter against printed editions. "Match" is the share of letters that agree with the book. Passages marked <span class="newb">Newly found</span> were found on 29–30 November 2026.</p>
+    <div class="hp-tools"><select id="hpbook" aria-label="Book"></select><input id="hpch" type="number" min="1" max="59" placeholder="Chapter" aria-label="Chapter"><label class="hp-new"><input type="checkbox" id="hpnew"> Newly found only</label><span class="muted" id="hpcount"></span></div>
+    <div class="hp-wrap"><table class="hp"><thead><tr><th>Ch.</th><th>Letters read</th><th>Book</th><th>Match</th><th>Text in the book</th></tr></thead><tbody id="hpbody"></tbody></table></div>
+    <p class="note"><a href="data/hidden_passages.json" download>Download the table (JSON)</a></p>
+  </div>
+
+  <div class="frame"><h2 style="margin-top:56px">64 of them, letter by letter</h2></div>
   <div class="frame demo" id="demo">
     <div>
       <div class="cap" id="dcap"></div>
@@ -138,16 +148,9 @@
 
   <div class="frame">
     <div class="stats" id="stats"></div>
-    <p class="note">Below are 64 of them, letter by letter. Each passage here was rebuilt from the numbers and passed three tests. At least three in four letters match the book. It beats 1,000 shuffles of the same letters. It also beats 1,000 other verses of the same length.</p>
+    <p class="note">Each passage here was rebuilt from the numbers and passed three tests. At least three in four letters match the book. It beats 1,000 shuffles of the same letters. It also beats 1,000 other verses of the same length.</p>
     <div class="filters" id="filters" role="group" aria-label="Filter"></div>
     <div class="list" id="list"></div>
-  </div>
-<div class="frame sec" id="all">
-    <h2>All hidden passages</h2>
-    <p class="muted" style="max-width:780px">Every passage we found, matched letter by letter against printed editions. "Match" is the share of letters that agree with the book.</p>
-    <div class="hp-tools"><select id="hpbook" aria-label="Book"></select><input id="hpch" type="number" min="1" max="59" placeholder="Chapter" aria-label="Chapter"><label class="hp-new"><input type="checkbox" id="hpnew"> Newly found only</label><span class="muted" id="hpcount"></span></div>
-    <div class="hp-wrap"><table class="hp"><thead><tr><th>Ch.</th><th>Letters read</th><th>Book</th><th>Match</th><th>Text in the book</th></tr></thead><tbody id="hpbody"></tbody></table></div>
-    <p class="note"><a href="data/hidden_passages.json" download>Download the table (JSON)</a></p>
   </div>
 <div id="searches" style="border-top:1px solid var(--line);padding-top:24px"><div class="frame"><h2>Searches</h2></div><div class="frame sec">
     <h2>Not found</h2>
@@ -320,6 +323,8 @@
 fetch('data/hidden_passages.json').then(r=>r.json()).then(D=>{
   const R=D.rows, $=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const books=[...new Set(R.map(r=>r.book))].sort((a,b)=>a.localeCompare(b));
+  const nb=new Set(R.map(r=>r.book).filter(b=>b!=='Other')).size, nc=new Set(R.flatMap(r=>r.ch)).size, nn=R.filter(r=>r.new).length;
+  $('tot').innerHTML=[[R.length,'hidden passages'],[nb,'books'],[nc,'of 59 chapters carry them'],[nn,'newly found']].map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
   $('hpbook').innerHTML='<option value="">All books</option>'+books.map(b=>`<option>${esc(b)}</option>`).join('');
   function draw(){
     const b=$('hpbook').value, c=+$('hpch').value||0, nw=$('hpnew').checked;
