@@ -177,7 +177,7 @@
     <h2>All hidden passages</h2>
     <p class="muted" style="max-width:780px">Every passage we found, with the text of its source and the share of letters that match. Open any passage to see the letters on the page they were read from. A grey tag marks a passage with no verse number, or whose book we could not name.</p>
     <div class="hp-tools"><select id="hpbook" aria-label="Book"></select><input id="hpch" type="number" min="1" max="59" placeholder="Chapter" aria-label="Chapter"><label class="hp-new"><input type="checkbox" id="hpnew"> Newly found only</label><label class="hp-new"><input type="checkbox" id="hpnoref"> No verse number or no book</label><span class="muted" id="hpcount"></span></div>
-    <ol class="ps" id="hpbody"></ol><button class="btn" id="hpmore" type="button" hidden></button>
+    <ol class="ps" id="hpbody"></ol><p class="hp-tools"><button class="btn" id="hpmore" type="button" hidden></button><button class="btn" id="hpall" type="button" hidden></button><span class="muted" id="hpshown"></span></p>
     <p class="note"><a href="data/hidden_passages.json" download>Download the table (JSON)</a></p>
   </div>
 
@@ -321,9 +321,12 @@
     <p class="rule">The ${esc(r.where)}, read ${r.dir === 'up' ? 'upward' : 'down'}</p>
     <p class="txt">${esc(r.text)}</p>
     <div class="side">${r.id == null ? '' : `<span class="pct">${Math.round(r.id * 100)}%<small>letters match</small></span>`}${r.cells || r.hx != null ? `<button class="btn open" type="button" data-row="${R.indexOf(r)}" aria-expanded="false">See it in the poem</button>` : ''}</div></li>`;
-  function more() {
-    $('hpbody').insertAdjacentHTML('beforeend', cur.slice(shown, shown + 40).map(item).join('')); shown += 40;
-    const left = cur.length - shown; $('hpmore').hidden = left <= 0; $('hpmore').textContent = `Show ${Math.min(40, left)} more of ${left}`;
+  function more(n = 40) {
+    $('hpbody').insertAdjacentHTML('beforeend', cur.slice(shown, shown + n).map(item).join('')); shown = Math.min(cur.length, shown + n);
+    const left = cur.length - shown; $('hpmore').hidden = $('hpall').hidden = left <= 0;
+    $('hpmore').textContent = `Show ${Math.min(40, left)} more`; $('hpall').textContent = `Show all ${cur.length}`;
+    $('hpshown').textContent = `Showing ${shown} of ${cur.length}`;
+    $('hpcount').textContent = left > 0 ? `${cur.length} passages · showing ${shown}` : `${cur.length} passages`;
   }
   // Stretches with no source found: their own list, never mixed into the passages.
   let U = [], shownU = 0;
@@ -352,7 +355,8 @@
     $('hpcount').textContent = cur.length + ' passages';
     $('hpbody').innerHTML = ''; shown = 0; more();
   }
-  $('hpmore').addEventListener('click', more);
+  $('hpmore').addEventListener('click', () => more());
+  $('hpall').addEventListener('click', () => more(cur.length));
   $('hpbody').addEventListener('click', e => {
     const k = e.target.dataset && e.target.dataset.view;
     if (k !== undefined) { openViewer(e.target.closest('.card2'), D[Number(k)]); return; }
