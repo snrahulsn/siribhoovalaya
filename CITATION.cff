@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this data, text or code, please cite the paper."
+title: "Siribhūvalaya: the numbers, the letters, the hidden texts"
+type: dataset
+authors:
+  - family-names: Natarajan
+    given-names: Rahul
+url: "https://siribhoovalaya.com"
+repository-code: "https://github.com/snrahulsn/siribhoovalaya"
+license: CC-BY-4.0
+keywords: [Siribhoovalaya, Siribhuvalaya, Kumudendu, Kannada, Jain literature, number cipher, digital humanities]
+preferred-citation:
+  type: report
+  title: "Reading the Siribhūvalaya by machine: observations, methods, and an invitation to check them"
+  authors:
+    - family-names: Natarajan
+      given-names: Rahul
+  year: 2026
+  doi: 10.5281/zenodo.24250245
+  url: "https://doi.org/10.5281/zenodo.24250245"
+  institution:
+    name: Zenodo

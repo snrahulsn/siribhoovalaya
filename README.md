@@ -9,6 +9,8 @@ book identified (`site/data/hidden_passages.json`).
 
 Website and film: [siribhoovalaya.com](https://siribhoovalaya.com) · Paper (Zenodo, latest version): [doi:10.5281/zenodo.24250245](https://doi.org/10.5281/zenodo.24250245); this version: [doi:10.5281/zenodo.24842635](https://doi.org/10.5281/zenodo.24842635)
 
+Want to work on it? [docs/OPEN_PROBLEMS.md](docs/OPEN_PROBLEMS.md) lists what is unsolved and what has already been tried. To cite: see [CITATION.cff](CITATION.cff).
+
 ## Data (`data/`)
 
 | File | What it holds |

@@ -27,6 +27,18 @@ GENERIC_DESC = "One chapter of the Siribhoovalaya, decoded from its number grids
 GENERIC_TITLE = "Siribhūvalaya chapter: Kannada text and rough English draft"
 
 
+# plain links to every chapter, so each chapter page is one click from every other (people and search engines)
+ALL_CHAPTERS = " ".join(f'<a href="chapter-{n}.html">{n}</a>' for n in range(1, 60))
+
+
+def chapter_grid():
+    """The chapter cards of chapters.html, written into the HTML so the links exist without running any script."""
+    return "".join(
+        f'<a class="ch" href="chapter-{ch["c"]}.html"><span class="n">Chapter {ch["c"]} · {ch["lines"]} verses</span>'
+        f'<span class="t">{esc(ch["s"])}</span><span class="go">Read →</span></a>'
+        for ch in chapters)
+
+
 def issue(c, v):
     current = "\n\n".join(x for x in [v.get("kannada"), v.get("restored") or v.get("words"), v.get("translation")] if x)[:3000]
     return REPO + "/issues/new?" + urlencode({"template": "correction.yml", "title": f"Correction: chapter {c}, verse {v['n']}",
@@ -64,6 +76,7 @@ def page(c):
     <div class="signbar"><span>Read Old Kannada? Every verse has a link to suggest a correction.</span></div>
   </div>
   <div class="frame"><div class="verses">{"".join(verse_html(c, v) for v in sorted(verses.get(c, []), key=lambda v: v["n"]))}</div></div>
+  <nav class="frame" aria-label="All chapters"><p class="muted small">All chapters</p><p class="allch">{ALL_CHAPTERS.replace(f'href="chapter-{c}.html"', f'href="chapter-{c}.html" aria-current="page"')}</p></nav>
 </main>"""
     out = re.sub(r"<main>.*?</main>", lambda _: main, out, count=1, flags=re.S)
     # the template's own script builds the page from ?c=; the static page needs only the shared layout script
@@ -74,3 +87,11 @@ def page(c):
 for c in range(1, 60):
     (SITE / f"chapter-{c}.html").write_text(page(c), encoding="utf-8")
 print("wrote 59 chapter pages")
+
+index = SITE / "chapters.html"
+text = index.read_text(encoding="utf-8")
+text, n = re.subn(r'<div class="grid" id="grid">.*?</div><!-- /grid -->|<div class="grid" id="grid"></div>',
+                  lambda _: f'<div class="grid" id="grid">{chapter_grid()}</div><!-- /grid -->', text, count=1, flags=re.S)
+assert n == 1, "chapter grid not found in chapters.html"
+index.write_text(text, encoding="utf-8")
+print("wrote the chapter list into chapters.html")
