@@ -13,6 +13,8 @@ Want to work on it? [docs/OPEN_PROBLEMS.md](docs/OPEN_PROBLEMS.md) lists what is
 
 ## Data (`data/`)
 
+The same tables are on [Kaggle](https://www.kaggle.com/datasets/spinynorman/siribhoovalaya-grids-verses-and-hidden-passages) (with a [starter notebook](https://www.kaggle.com/code/spinynorman/read-a-siribhoovalaya-verse-from-its-number-grids)) and [Hugging Face](https://huggingface.co/datasets/xrahul16/siribhoovalaya).
+
 | File | What it holds |
 |---|---|
 | `grids.csv` | Every number grid: one row per grid row (27 numbers), 1,268 pages, 59 chapters. `?` marks a cell that could not be read (about 4 in 1,000); six cells hold a number above 64 and are treated as unread. |
