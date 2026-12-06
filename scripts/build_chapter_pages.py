@@ -23,8 +23,8 @@ for f in FILES:
         verses.setdefault(v["chapter"], []).append(v)
 
 esc = lambda s: html.escape(s or "", quote=True)
-GENERIC_DESC = "One chapter of the Siribhoovalaya, decoded from its number grids: the verses in Kannada and Roman letters with a rough machine English draft, and a link to suggest corrections."
-GENERIC_TITLE = "Siribhūvalaya chapter: Kannada text and rough English draft"
+GENERIC_DESC = "One chapter of the Siribhoovalaya, decoded from its number grids: Kannada and Roman letters with a rough English draft, and a link to suggest corrections."
+GENERIC_TITLE = "Siribhūvalaya chapter: Kannada text and English draft"
 
 
 # plain links to every chapter, so each chapter page is one click from every other (people and search engines)
@@ -58,8 +58,10 @@ def verse_html(c, v):
 
 def page(c):
     summary = chapters[c - 1]["s"]
-    title = f"Siribhūvalaya chapter {c}: Kannada text and rough English draft"
-    desc = f"Chapter {c} of the Siribhūvalaya (Siribhoovalaya), decoded from its number grids into Kannada with a rough machine English draft. Machine summary, not checked: {summary}"
+    title = f"Siribhūvalaya chapter {c}: Kannada text and English draft"
+    desc = f"Siribhoovalaya chapter {c} in Kannada with a rough English draft. {summary}"
+    if len(desc) > 158:
+        desc = desc[:157].rsplit(" ", 1)[0].rstrip(",;:") + "…"
     url = f"{BASE}chapter-{c}.html"
     out = tpl.replace(GENERIC_TITLE, esc(title)).replace(GENERIC_DESC, esc(desc))
     out = out.replace(f'content="{BASE}chapter.html"', f'content="{url}"')
