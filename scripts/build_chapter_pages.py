@@ -58,7 +58,7 @@ def verse_html(c, v):
 
 def page(c):
     summary = chapters[c - 1]["s"]
-    title = f"Siribhūvalaya chapter {c}: Kannada text and English draft"
+    title = f"Siribhūvalaya ಸಿರಿಭೂವಲಯ chapter {c}: Kannada and English"
     desc = f"Siribhoovalaya chapter {c} in Kannada with a rough English draft. {summary}"
     if len(desc) > 158:
         desc = desc[:157].rsplit(" ", 1)[0].rstrip(",;:") + "…"
